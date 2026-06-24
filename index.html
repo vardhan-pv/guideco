@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuideConnect - Local Help in Bengaluru</title>
+    <meta name="description" content="GuideConnect helps people new to Bengaluru get trusted local assistance for stay, food, transport, temple visits, student support, and everyday needs.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        whatsapp: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2s infinite',
+                        'float-delayed-2': 'float 6s ease-in-out 4s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #3b82f6, #22c55e) border-box;
+            border: 2px solid transparent;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #f0fdf4 100%);
+        }
+        .cta-gradient {
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #22c55e 100%);
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #3b82f6, #22c55e);
+            transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .timeline-line::before { left: 24px; }
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #3b82f6, #22c55e);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .whatsapp-pulse {
+            animation: whatsapp-pulse 2s infinite;
+        }
+        @keyframes whatsapp-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .audience-card:hover .audience-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .audience-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="font-sans text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center shadow-lg group-hover:shadow-primary-300/50 transition-shadow">
+                        <i class="fas fa-compass text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">GuideConnect</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-primary-600 font-medium transition-colors">Home</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-primary-600 font-medium transition-colors">Services</a>
+                    <a href="#how-it-works" class="nav-link text-gray-700 hover:text-primary-600 font-medium transition-colors">How It Works</a>
+                    <a href="#testimonials" class="nav-link text-gray-700 hover:text-primary-600 font-medium transition-colors">Testimonials</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary-600 font-medium transition-colors">Contact</a>
+                </div>
+
+                <!-- Right Side Button -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/918123296602?text=Hi%20GuideConnect,%20I%20am%20new%20to%20Bengaluru%20and%20need%20help." target="_blank" class="inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold px-5 py-2.5 rounded-full shadow-lg hover:shadow-whatsapp-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-gray-200/50">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-primary-50 hover:text-primary-600 font-medium transition-colors">Home</a>
+                <a href="#services" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-primary-50 hover:text-primary-600 font-medium transition-colors">Services</a>
+                <a href="#how-it-works" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-primary-50 hover:text-primary-600 font-medium transition-colors">How It Works</a>
+                <a href="#testimonials" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-primary-50 hover:text-primary-600 font-medium transition-colors">Testimonials</a>
+                <a href="#contact" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-primary-50 hover:text-primary-600 font-medium transition-colors">Contact</a>
+                <a href="https://wa.me/918123296602?text=Hi%20GuideConnect,%20I%20am%20new%20to%20Bengaluru%20and%20need%20help." target="_blank" class="flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-all mt-4">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Chat on WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Floating Blobs -->
+        <div class="blob w-96 h-96 bg-primary-300 top-20 -left-20 animate-float"></div>
+        <div class="blob w-80 h-80 bg-whatsapp-300 bottom-20 -right-20 animate-float-delayed"></div>
+        <div class="blob w-64 h-64 bg-primary-200 top-1/2 left-1/3 animate-float-delayed-2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm border border-primary-200 rounded-full px-4 py-2 mb-6 shadow-sm">
+                        <span class="w-2 h-2 bg-whatsapp-500 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-medium text-primary-700">Trusted by 500+ newcomers in Bengaluru</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-4">
+                        New to <span class="gradient-text">Bengaluru?</span>
+                    </h1>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
+                        Get Local Help in Minutes.
+                    </h2>
+
+                    <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Find stay, food, transport, temple information, city guidance, student support, and trusted local assistance from verified Bengaluru locals.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://wa.me/918123296602?text=Hi%20GuideConnect,%20I%20am%20new%20to%20Bengaluru%20and%20need%20help." target="_blank" class="inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-bold px-8 py-4 rounded-full shadow-xl hover:shadow-whatsapp-500/30 transition-all duration-300 hover:-translate-y-1 text-lg">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                        <a href="#how-it-works" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-800 font-bold px-8 py-4 rounded-full shadow-lg border border-gray-200 transition-all duration-300 hover:-translate-y-1 text-lg">
+                            <span>Learn More</span>
+                            <i class="fas fa-arrow-right text-primary-600"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Illustration -->
+                <div class="relative reveal" style="transition-delay: 0.2s;">
+                    <div class="relative">
+                        <!-- Main Illustration Card -->
+                        <div class="glass rounded-3xl p-6 shadow-2xl border border-white/50">
+                            <div class="bg-gradient-to-br from-primary-100 to-whatsapp-50 rounded-2xl p-8 relative overflow-hidden">
+                                <!-- City Skyline Silhouette -->
+                                <div class="absolute bottom-0 left-0 right-0 h-32 opacity-20">
+                                    <svg viewBox="0 0 400 120" fill="currentColor" class="text-primary-800 w-full">
+                                        <path d="M0,120 L0,80 L20,80 L20,60 L40,60 L40,40 L60,40 L60,70 L80,70 L80,50 L100,50 L100,30 L120,30 L120,60 L140,60 L140,40 L160,40 L160,20 L180,20 L180,50 L200,50 L200,70 L220,70 L220,45 L240,45 L240,25 L260,25 L260,55 L280,55 L280,35 L300,35 L300,15 L320,15 L320,45 L340,45 L340,65 L360,65 L360,40 L380,40 L380,80 L400,80 L400,120 Z"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Characters -->
+                                <div class="flex items-end justify-center gap-6 relative z-10 pt-8">
+                                    <!-- Newcomer -->
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center mx-auto mb-2 shadow-lg">
+                                            <i class="fas fa-user text-white text-2xl"></i>
+                                        </div>
+                                        <div class="bg-white rounded-xl px-3 py-1.5 shadow-md text-xs font-semibold text-gray-700">
+                                            Newcomer
+                                        </div>
+                                    </div>
+
+                                    <!-- Connection Line -->
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-0.5 bg-gradient-to-r from-orange-400 to-green-500"></div>
+                                        <i class="fas fa-handshake text-whatsapp-500 text-2xl -mt-3 bg-white rounded-full p-1"></i>
+                                    </div>
+
+                                    <!-- Local Guide -->
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-whatsapp-400 to-whatsapp-600 rounded-full flex items-center justify-center mx-auto mb-2 shadow-lg">
+                                            <i class="fas fa-user-tie text-white text-2xl"></i>
+                                        </div>
+                                        <div class="bg-white rounded-xl px-3 py-1.5 shadow-md text-xs font-semibold text-gray-700">
+                                            Local Guide
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Floating Tags -->
+                                <div class="absolute top-4 left-4 bg-white/80 backdrop-blur rounded-lg px-3 py-1.5 shadow-md text-xs font-medium text-primary-700 animate-float">
+                                    <i class="fas fa-home mr-1"></i> Stay
+                                </div>
+                                <div class="absolute top-8 right-4 bg-white/80 backdrop-blur rounded-lg px-3 py-1.5 shadow-md text-xs font-medium text-whatsapp-700 animate-float-delayed">
+                                    <i class="fas fa-utensils mr-1"></i> Food
+                                </div>
+                                <div class="absolute bottom-16 left-8 bg-white/80 backdrop-blur rounded-lg px-3 py-1.5 shadow-md text-xs font-medium text-primary-700 animate-float-delayed-2">
+                                    <i class="fas fa-bus mr-1"></i> Transport
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Stats -->
+                        <div class="absolute -top-4 -right-4 bg-white rounded-2xl p-4 shadow-xl border border-gray-100 animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-whatsapp-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-whatsapp-600"></i>
+                                </div>
+                                <div>
+                                    <div class="text-lg font-bold text-gray-900">100%</div>
+                                    <div class="text-xs text-gray-500">Verified</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-4 shadow-xl border border-gray-100 animate-float-delayed">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clock text-primary-600"></i>
+                                </div>
+                                <div>
+                                    <div class="text-lg font-bold text-gray-900">24/7</div>
+                                    <div class="text-xs text-gray-500">Support</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card glass rounded-2xl p-6 text-center shadow-lg border border-gray-100 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-primary-600 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-extrabold gradient-text mb-1">100+</div>
+                    <div class="text-sm text-gray-600 font-medium">Local Recommendations</div>
+                </div>
+
+                <div class="stat-card glass rounded-2xl p-6 text-center shadow-lg border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-whatsapp-100 to-whatsapp-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-whatsapp-600 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-extrabold gradient-text mb-1">24/7</div>
+                    <div class="text-sm text-gray-600 font-medium">Support</div>
+                </div>
+
+                <div class="stat-card glass rounded-2xl p-6 text-center shadow-lg border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-building text-primary-600 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-extrabold gradient-text mb-1">500+</div>
+                    <div class="text-sm text-gray-600 font-medium">Places Listed</div>
+                </div>
+
+                <div class="stat-card glass rounded-2xl p-6 text-center shadow-lg border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-whatsapp-100 to-whatsapp-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-whatsapp-600 text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-extrabold gradient-text mb-1">100%</div>
+                    <div class="text-sm text-gray-600 font-medium">Human Assistance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gradient-to-b from-white to-primary-50/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-primary-100 text-primary-700 font-semibold px-4 py-1.5 rounded-full text-sm mb-4">Our Services</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Everything You Need in Bengaluru</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">From finding a place to stay to exploring the city — we've got you covered with verified local assistance.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Stay Assistance -->
+                <div class="service-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        🏨
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Stay Assistance</h3>
+                    <p class="text-gray-600 leading-relaxed">Find PGs, hostels, rentals and hotels that match your budget and preferences with verified listings.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary-600 font-semibold text-sm group cursor-pointer">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                </div>
+
+                <!-- Food Discovery -->
+                <div class="service-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        🍛
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Food Discovery</h3>
+                    <p class="text-gray-600 leading-relaxed">Discover the best local restaurants and budget-friendly food spots loved by Bengaluru locals.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary-600 font-semibold text-sm group cursor-pointer">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                </div>
+
+                <!-- Temple Guide -->
+                <div class="service-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        🛕
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Temple Guide</h3>
+                    <p class="text-gray-600 leading-relaxed">Temple history, timings, festivals and local guidance for spiritual visits across Bengaluru.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary-600 font-semibold text-sm group cursor-pointer">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                </div>
+
+                <!-- Student Support -->
+                <div class="service-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        🎓
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Student Support</h3>
+                    <p class="text-gray-600 leading-relaxed">Accommodation, college guidance and settling assistance for students new to the city.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary-600 font-semibold text-sm group cursor-pointer">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                </div>
+
+                <!-- Transport Guidance -->
+                <div class="service-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal" style="transition-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        🚌
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Transport Guidance</h3>
+                    <p class="text-gray-600 leading-relaxed">Metro, bus, cab and local travel help to navigate Bengaluru like a pro from day one.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary-600 font-semibold text-sm group cursor-pointer">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                </div>
+
+                <!-- Local Assistant -->
+                <div class="service-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal" style="transition-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl flex items-center justify-center mb-6 text-3xl">
+                        🤝
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Local Assistant</h3>
+                    <p class="text-gray-600 leading-relaxed">Get trusted local help whenever needed — from shopping to paperwork to city exploration.</p>
+                    <div class="mt-6 flex items-center gap-2 text-primary-600 font-semibold text-sm group cursor-pointer">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-whatsapp-100 text-whatsapp-700 font-semibold px-4 py-1.5 rounded-full text-sm mb-4">Simple Process</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Getting help in Bengaluru is as easy as 1-2-3. No complicated apps, just real human connection.</p>
+            </div>
+
+            <div class="relative timeline-line max-w-4xl mx-auto">
+                <!-- Step 1 -->
+                <div class="relative mb-16 md:mb-24 reveal">
+                    <div class="md:flex items-center gap-8">
+                        <div class="md:w-1/2 md:text-right md:pr-12 mb-6 md:mb-0">
+                            <div class="inline-block">
+                                <div class="bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-2xl p-6 shadow-xl inline-block">
+                                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                                        <i class="fas fa-clipboard-list text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2">Tell us what you need</h3>
+                                    <p class="text-primary-100 text-sm">Share your requirements — stay, food, transport, or anything else you need help with.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 top-0 md:top-1/2 md:-translate-y-1/2 -translate-x-1/2 z-10">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white">1</div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 pl-16 md:pl-12">
+                            <div class="hidden md:block">
+                                <div class="bg-primary-50 rounded-2xl p-6 border border-primary-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <i class="fas fa-comment-dots text-primary-600"></i>
+                                        <span class="font-semibold text-gray-800">Example requests:</span>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-whatsapp-500 text-xs"></i> "I need a PG near Whitefield"</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-whatsapp-500 text-xs"></i> "Best dosa places in Indiranagar"</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-whatsapp-500 text-xs"></i> "How to reach airport from Koramangala"</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative mb-16 md:mb-24 reveal">
+                    <div class="md:flex items-center gap-8">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-1 md:order-1 hidden md:block">
+                            <div class="bg-whatsapp-50 rounded-2xl p-6 border border-whatsapp-100">
+                                <div class="flex items-center justify-end gap-3 mb-3">
+                                    <span class="font-semibold text-gray-800">Instant connection:</span>
+                                    <i class="fab fa-whatsapp text-whatsapp-600 text-xl"></i>
+                                </div>
+                                <ul class="space-y-2 text-sm text-gray-600 text-right">
+                                    <li class="flex items-center justify-end gap-2">No app downloads needed <i class="fas fa-check text-whatsapp-500 text-xs"></i></li>
+                                    <li class="flex items-center justify-end gap-2">Real humans, not bots <i class="fas fa-check text-whatsapp-500 text-xs"></i></li>
+                                    <li class="flex items-center justify-end gap-2">Response within minutes <i class="fas fa-check text-whatsapp-500 text-xs"></i></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 top-0 md:top-1/2 md:-translate-y-1/2 -translate-x-1/2 z-10">
+                            <div class="w-12 h-12 bg-gradient-to-br from-whatsapp-500 to-whatsapp-600 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white">2</div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 pl-16 md:pl-12 order-2 md:order-2 mb-6 md:mb-0">
+                            <div class="inline-block">
+                                <div class="bg-gradient-to-br from-whatsapp-500 to-whatsapp-600 text-white rounded-2xl p-6 shadow-xl inline-block">
+                                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                                        <i class="fab fa-whatsapp text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2">Chat with us on WhatsApp</h3>
+                                    <p class="text-whatsapp-100 text-sm">Connect directly with our verified local helpers through WhatsApp — fast, simple, and personal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative reveal">
+                    <div class="md:flex items-center gap-8">
+                        <div class="md:w-1/2 md:text-right md:pr-12 mb-6 md:mb-0">
+                            <div class="inline-block">
+                                <div class="bg-gradient-to-br from-primary-600 to-whatsapp-500 text-white rounded-2xl p-6 shadow-xl inline-block">
+                                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                                        <i class="fas fa-hands-helping text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2">Get local assistance</h3>
+                                    <p class="text-white/80 text-sm">Receive personalized recommendations, guidance, and on-ground support from trusted Bengaluru locals.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 top-0 md:top-1/2 md:-translate-y-1/2 -translate-x-1/2 z-10">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary-600 to-whatsapp-500 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white">3</div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 pl-16 md:pl-12">
+                            <div class="hidden md:block">
+                                <div class="bg-gradient-to-br from-primary-50 to-whatsapp-50 rounded-2xl p-6 border border-primary-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <i class="fas fa-star text-yellow-500"></i>
+                                        <span class="font-semibold text-gray-800">What you get:</span>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-whatsapp-500 text-xs"></i> Verified local recommendations</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-whatsapp-500 text-xs"></i> Step-by-step guidance</li>
+                                        <li class="flex items-center gap-2"><i class="fas fa-check text-whatsapp-500 text-xs"></i> Ongoing support & follow-up</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose GuideConnect -->
+    <section class="py-24 bg-gradient-to-b from-primary-50/30 to-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-primary-100 text-primary-700 font-semibold px-4 py-1.5 rounded-full text-sm mb-4">Why Us</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Why Choose GuideConnect</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">We're not just another service — we're your local friend in Bengaluru.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass rounded-2xl p-6 shadow-lg border border-gray-100 flex items-start gap-4 reveal hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary-100 to-primary-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-user-check text-primary-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Verified Local Helpers</h3>
+                        <p class="text-gray-600 text-sm">Every helper is personally verified and background-checked for your safety.</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 shadow-lg border border-gray-100 flex items-start gap-4 reveal hover:shadow-xl transition-all duration-300 hover:-translate-y-1" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 bg-gradient-to-br from-whatsapp-100 to-whatsapp-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-bolt text-whatsapp-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Fast Response</h3>
+                        <p class="text-gray-600 text-sm">Get responses within minutes, not hours. We know time matters when you're new.</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 shadow-lg border border-gray-100 flex items-start gap-4 reveal hover:shadow-xl transition-all duration-300 hover:-translate-y-1" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary-100 to-primary-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-shield-alt text-primary-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Trusted Recommendations</h3>
+                        <p class="text-gray-600 text-sm">All recommendations come from real locals who know the city inside out.</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 shadow-lg border border-gray-100 flex items-start gap-4 reveal hover:shadow-xl transition-all duration-300 hover:-translate-y-1" style="transition-delay: 0.3s;">
+                    <div class="w-12 h-12 bg-gradient-to-br from-whatsapp-100 to-whatsapp-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-graduation-cap text-whatsapp-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Student Friendly</h3>
+                        <p class="text-gray-600 text-sm">Special packages and guidance tailored for students moving to Bengaluru.</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 shadow-lg border border-gray-100 flex items-start gap-4 reveal hover:shadow-xl transition-all duration-300 hover:-translate-y-1" style="transition-delay: 0.4s;">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary-100 to-primary-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-camera text-primary-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Tourist Friendly</h3>
+                        <p class="text-gray-600 text-sm">From hidden gems to must-visit spots, explore Bengaluru like a local.</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 shadow-lg border border-gray-100 flex items-start gap-4 reveal hover:shadow-xl transition-all duration-300 hover:-translate-y-1" style="transition-delay: 0.5s;">
+                    <div class="w-12 h-12 bg-gradient-to-br from-whatsapp-100 to-whatsapp-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-map-marked-alt text-whatsapp-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Local Expertise</h3>
+                        <p class="text-gray-600 text-sm">Deep knowledge of neighborhoods, shortcuts, and local customs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Help -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-whatsapp-100 text-whatsapp-700 font-semibold px-4 py-1.5 rounded-full text-sm mb-4">For Everyone</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Who We Help</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">No matter who you are or why you're in Bengaluru, we're here to help.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="audience-card glass rounded-2xl p-8 text-center shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal">
+                    <div class="audience-icon w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🎓
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Students</h3>
+                    <p class="text-gray-600 text-sm">College admissions, hostels, and settling in</p>
+                </div>
+
+                <div class="audience-card glass rounded-2xl p-8 text-center shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="transition-delay: 0.1s;">
+                    <div class="audience-icon w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🧳
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Tourists</h3>
+                    <p class="text-gray-600 text-sm">Sightseeing, food, and local experiences</p>
+                </div>
+
+                <div class="audience-card glass rounded-2xl p-8 text-center shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="transition-delay: 0.2s;">
+                    <div class="audience-icon w-16 h-16 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🛕
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Temple Visitors</h3>
+                    <p class="text-gray-600 text-sm">Temple routes, timings, and rituals</p>
+                </div>
+
+                <div class="audience-card glass rounded-2xl p-8 text-center shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="transition-delay: 0.3s;">
+                    <div class="audience-icon w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                        💼
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Job Seekers</h3>
+                    <p class="text-gray-600 text-sm">Local networking, accommodation, and commute</p>
+                </div>
+
+                <div class="audience-card glass rounded-2xl p-8 text-center shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="transition-delay: 0.4s;">
+                    <div class="audience-icon w-16 h-16 bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                        👨‍👩‍👧
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Families</h3>
+                    <p class="text-gray-600 text-sm">Family-friendly stays, schools, and neighborhoods</p>
+                </div>
+
+                <div class="audience-card glass rounded-2xl p-8 text-center shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="transition-delay: 0.5s;">
+                    <div class="audience-icon w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                        👴
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">Senior Citizens</h3>
+                    <p class="text-gray-600 text-sm">Accessible transport, healthcare, and daily assistance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-gradient-to-b from-primary-50/30 to-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-primary-100 text-primary-700 font-semibold px-4 py-1.5 rounded-full text-sm mb-4">Testimonials</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What People Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Real stories from real people who found their way in Bengaluru with us.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Student Testimonial -->
+                <div class="testimonial-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"I moved to Bengaluru for college and had no idea where to stay. GuideConnect found me a perfect PG within a day. The local guide even helped me get my student ID sorted!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">R</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Rahul Sharma</div>
+                            <div class="text-sm text-gray-500">Student, Bangalore University</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tourist Testimonial -->
+                <div class="testimonial-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal" style="transition-delay: 0.15s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"As a solo traveler, I was nervous about navigating Bengaluru. My GuideConnect helper showed me hidden cafes, helped with metro routes, and even recommended the best dosa I've ever had!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-white font-bold">S</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Sarah Mitchell</div>
+                            <div class="text-sm text-gray-500">Tourist, United Kingdom</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Visitor Testimonial -->
+                <div class="testimonial-card glass rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-500 reveal" style="transition-delay: 0.3s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"I wanted to visit all the major temples in Bengaluru but didn't know the timings or routes. GuideConnect planned my entire spiritual tour with proper darshan timings and local tips."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white font-bold">V</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Venkatesh Rao</div>
+                            <div class="text-sm text-gray-500">Temple Visitor, Chennai</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="cta-gradient absolute inset-0"></div>
+        <!-- Decorative elements -->
+        <div class="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+        <div class="absolute bottom-10 right-10 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                <span class="text-sm font-medium text-white">Available Now</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Need Help in Bengaluru Today?</h2>
+            <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto">Talk to a trusted local assistant now. No waiting, no apps — just real help from real people.</p>
+
+            <a href="https://wa.me/918123296602?text=Hi%20GuideConnect,%20I%20am%20new%20to%20Bengaluru%20and%20need%20help." target="_blank" class="inline-flex items-center gap-3 bg-white hover:bg-gray-50 text-whatsapp-600 font-bold px-10 py-5 rounded-full shadow-2xl hover:shadow-white/20 transition-all duration-300 hover:-translate-y-1 text-lg">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                <span>Chat on WhatsApp</span>
+            </a>
+
+            <p class="text-white/60 text-sm mt-6">Response time: Under 5 minutes</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-400 flex items-center justify-center">
+                            <i class="fas fa-compass text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">GuideConnect</span>
+                    </a>
+                    <p class="text-gray-400 mb-6 max-w-sm">Helping Every Newcomer Feel Local. Your trusted companion for navigating Bengaluru with confidence.</p>
+                    <div class="flex gap-4">
+                        <a href="https://wa.me/918123296602" target="_blank" class="w-10 h-10 bg-gray-800 hover:bg-whatsapp-600 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-pink-600 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-gray-400">
+                            <i class="fab fa-whatsapp text-whatsapp-500"></i>
+                            <span>+91 81232 96602</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-400">
+                            <i class="fas fa-envelope text-primary-400"></i>
+                            <span>hello@guideconnect.in</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-400">
+                            <i class="fas fa-map-marker-alt text-primary-400"></i>
+                            <span>Bengaluru, Karnataka</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm">© 2024 GuideConnect. All rights reserved.</p>
+                <p class="text-gray-500 text-sm">Made with <i class="fas fa-heart text-red-500 mx-1"></i> in Bengaluru</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918123296602?text=Hi%20GuideConnect,%20I%20am%20new%20to%20Bengaluru%20and%20need%20help." target="_blank" class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-whatsapp-500 hover:bg-whatsapp-600 rounded-full flex items-center justify-center shadow-2xl whatsapp-pulse transition-colors group">
+        <i class="fab fa-whatsapp text-white text-3xl group-hover:scale-110 transition-transform"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-times');
+            });
+        });
+
+        // Sticky Navbar with Glass Effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 50) {
+                navbar.classList.add('glass', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('glass', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active state to nav links based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary-600');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-primary-600');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
